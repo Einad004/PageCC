@@ -1,0 +1,175 @@
+/* VARIABLES Y RESET */
+:root {
+    --crema: #FDFBF7;
+    --tierra: #292524;
+    --oro: #78350f;
+    --gris-suave: #78716c;
+    --blanco: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--crema);
+    color: var(--tierra);
+    line-height: 1.6;
+}
+
+.serif { font-family: 'Playfair Display', serif; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+.section { padding: 5rem 0; }
+.bg-light { background-color: #f5f2ed; }
+
+/* NAVEGACIÓN */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(253, 251, 247, 0.95);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+}
+
+.logo {
+    font-size: 1.25rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--tierra);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-left: 2rem;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover { color: var(--oro); }
+
+/* HERO */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    color: var(--blanco);
+    background: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=2000') no-repeat center center/cover;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.hero-body {
+    position: relative;
+    z-index: 1;
+}
+
+.hero h1 { font-size: 4rem; margin-bottom: 1rem; }
+.hero p { font-size: 1.25rem; margin-bottom: 2rem; font-weight: 300; }
+
+.btn {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    background: var(--blanco);
+    color: var(--tierra);
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    transition: transform 0.3s, background 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    background: #e5e7eb;
+}
+
+/* CAKES GRID */
+.section-header { text-align: center; margin-bottom: 4rem; }
+.section-header h2 { font-size: 2.5rem; }
+.divider { width: 40px; height: 2px; background: var(--oro); margin: 1rem auto; }
+
+.grid-cakes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 3rem;
+}
+
+.card-img { overflow: hidden; border-radius: 4px; margin-bottom: 1.5rem; height: 350px; }
+.card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+.card:hover img { transform: scale(1.05); }
+
+.card h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+.card p { color: var(--gris-suave); font-size: 0.9rem; margin-bottom: 1rem; }
+.price { font-weight: 600; color: var(--oro); font-size: 1.1rem; }
+
+/* CATERING */
+.catering-flex {
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+    flex-wrap: wrap;
+}
+
+.catering-img, .catering-info { flex: 1; min-width: 300px; }
+.catering-img img { width: 100%; border-radius: 8px; box-shadow: 20px 20px 0px #e5e1da; }
+
+.list { list-style: none; margin-top: 2rem; }
+.list li { margin-bottom: 0.8rem; display: flex; align-items: center; }
+.list li::before { content: "•"; color: var(--oro); font-weight: bold; margin-right: 1rem; }
+
+/* GALLERY MASONRY */
+.masonry {
+    column-count: 3;
+    column-gap: 1.5rem;
+}
+
+.masonry img {
+    width: 100%;
+    margin-bottom: 1.5rem;
+    border-radius: 4px;
+    display: block;
+}
+
+/* FOOTER */
+.footer { background: #1c1917; color: #a8a29e; padding: 5rem 0; }
+.footer h4 { color: var(--blanco); margin-bottom: 1.5rem; }
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 4rem;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .nav-links { display: none; } /* En producción real aquí iría un menú hamburguesa */
+    .hero h1 { font-size: 2.5rem; }
+    .masonry { column-count: 1; }
+    .catering-flex { flex-direction: column; }
+}
